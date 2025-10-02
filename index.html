@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Hardware Practical Lesson</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+            color: #334155; /* Darker text */
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 0.75rem; /* Rounded corners */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e2e8f0; /* Light border */
+        }
+        .btn-primary {
+            background-color: #4f46e5; /* Indigo */
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #4338ca; /* Darker indigo */
+        }
+        .btn-secondary {
+            background-color: #e2e8f0; /* Light gray */
+            color: #475569; /* Slate gray */
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-secondary:hover {
+            background-color: #cbd5e1; /* Darker light gray */
+        }
+        .quiz-option input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+        .feedback {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+        }
+        .feedback.correct {
+            background-color: #d1fae5; /* Green light */
+            color: #065f46; /* Green dark */
+        }
+        .feedback.incorrect {
+            background-color: #fee2e2; /* Red light */
+            color: #991b1b; /* Red dark */
+        }
+        .game-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            object-fit: contain; /* Ensures the whole image is visible */
+        }
+        .loading-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #4f46e5;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 0.5rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="p-6">
+    <div class="container bg-white rounded-xl shadow-lg p-8 md:p-12 my-8">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-center mb-8 text-gray-800">
+            💻 Computer Hardware Practical Lesson 🛠️
+        </h1>
+        <p class="text-center text-lg md:text-xl text-gray-600 mb-12">
+            Welcome to your interactive lesson on computer hardware troubleshooting, installation, performance, networking, and safety! Test your knowledge and have fun!
+        </p>
+
+        <!-- Lesson Introduction -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-700 mb-6">Lesson Overview</h2>
+            <div class="card p-6">
+                <p class="text-gray-700 leading-relaxed">
+                    Understanding computer hardware is crucial for any aspiring tech professional. This lesson covers key areas:
+                    <ul class="list-disc list-inside mt-4 space-y-2">
+                        <li><strong class="text-indigo-600">Hardware Troubleshooting:</strong> Diagnosing and fixing common hardware issues.</li>
+                        <li><strong class="text-indigo-600">Software Installation & Configuration:</strong> Setting up operating systems and applications.</li>
+                        <li><strong class="text-indigo-600">System Performance & Upgrades:</strong> Enhancing your computer's speed and capabilities.</li>
+                        <li><strong class="text-indigo-600">Networking Hardware:</strong> Understanding how computers connect.</li>
+                        <li><strong class="text-indigo-600">Security & Safety:</strong> Protecting your hardware and yourself.</li>
+                    </ul>
+                    Engage with the MCQ quiz to reinforce your knowledge, and then challenge yourself with the interactive game!
+                </p>
+            </div>
+        </section>
+
+        <hr class="border-gray-300 my-10">
+
+        <!-- MCQ Quiz Section -->
+        <section id="mcq-quiz" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-700 mb-6 text-center">Hardware Knowledge Quiz 🤔</h2>
+            <p class="text-center text-gray-600 mb-8">Answer the following multiple-choice questions to test your understanding.</p>
+
+            <div id="quiz-container">
+                <!-- Questions will be loaded here by JavaScript -->
+            </div>
+
+            <div class="flex justify-center mt-8 space-x-4">
+                <button id="submit-quiz-btn" class="btn-primary flex items-center justify-center">
+                    Submit Quiz
+                    <div id="quiz-loading-spinner" class="loading-spinner hidden"></div>
+                </button>
+                <button id="reset-quiz-btn" class="btn-secondary">Reset Quiz</button>
+            </div>
+            <div id="quiz-results" class="card mt-8 p-6 hidden">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Your Quiz Results:</h3>
+                <p id="score-display" class="text-lg font-medium text-gray-700"></p>
+                <div id="review-answers" class="mt-4"></div>
+            </div>
+        </section>
+
+        <hr class="border-gray-300 my-10">
+
+        <!-- Hardware Identification Game Section -->
+        <section id="hardware-game" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-700 mb-6 text-center">Hardware Identification Challenge! 🎮</h2>
+            <p class="text-center text-gray-600 mb-8">Can you identify the hardware components? Select the correct name for the image shown.</p>
+
+            <div class="card p-8 flex flex-col items-center">
+                <div id="game-image-container" class="w-full h-48 md:h-64 flex items-center justify-center bg-gray-100 rounded-md mb-6">
+                    <img id="game-component-image" src="" alt="Hardware Component" class="game-image hidden">
+                    <p id="game-image-placeholder" class="text-gray-500 text-lg">Image will load here...</p>
+                </div>
+                <h3 id="game-question" class="text-2xl font-bold text-gray-800 mb-6 text-center">What is this component?</h3>
+                <div id="game-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-lg">
+                    <!-- Game options will be loaded here -->
+                </div>
+                <div id="game-feedback" class="feedback w-full max-w-lg mt-6 hidden"></div>
+                <button id="next-game-btn" class="btn-primary mt-8 hidden">Next Component</button>
+                <button id="start-game-btn" class="btn-primary mt-8 flex items-center justify-center">
+                    Start Game
+                    <div id="game-loading-spinner" class="loading-spinner hidden"></div>
+                </button>
+            </div>
+            <div id="game-final-results" class="card mt-8 p-6 hidden text-center">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Game Over!</h3>
+                <p id="game-score-display" class="text-lg font-medium text-gray-700"></p>
+                <button id="restart-game-btn" class="btn-primary mt-6">Play Again</button>
+            </div>
+        </section>
+    </div>
+
+    <script type="module">
+        // Import Firebase modules for potential future storage features (not currently used in this version but good practice)
+        // import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        // import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        // import { getFirestore, collection, doc, setDoc, getDocs, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Define the MCQ questions
+        const mcqQuestions = [
+            // Hardware Troubleshooting
+            { question: "If a computer emits a series of beeps during startup, it usually indicates:", options: ["Monitor failure", "BIOS error codes", "Printer offline", "OS update"], answer: "BIOS error codes" },
+            { question: "Which utility is used to check disk errors in Windows?", options: ["defrag", "chkdsk", "msconfig", "dxdiag"], answer: "chkdsk" },
+            { question: "A BSOD (Blue Screen of Death) is caused by:", options: ["Hardware failure or driver issues", "Printer error", "Audio malfunction", "Full disk storage"], answer: "Hardware failure or driver issues" },
+            { question: "Which component should be checked if there's no sound?", options: ["GPU", "CPU", "Sound Card", "RAM"], answer: "Sound Card" },
+            { question: "System overheating can be monitored using:", options: ["Antivirus software", "Task Manager", "BIOS or third-party utilities", "Disk Cleanup"], answer: "BIOS or third-party utilities" },
+            { question: "Continuous reboot loop may be due to:", options: ["Keyboard fault", "Faulty PSU", "Corrupt OS files", "Disconnected monitor"], answer: "Corrupt OS files" },
+            { question: "Flickering screen may indicate issues with:", options: ["RAM", "GPU", "BIOS", "PSU"], answer: "GPU" },
+            { question: "A loose SATA cable will affect:", options: ["Internet speed", "Display output", "Disk detection", "Keyboard layout"], answer: "Disk detection" },
+            { question: "Computer turns off randomly; check:", options: ["Printer driver", "CPU cooling system", "BIOS version", "Monitor brightness"], answer: "CPU cooling system" },
+            { question: "If keyboard is not working:", options: ["Reinstall the OS", "Check device manager and port connection", "Change PSU", "Reinstall GPU driver"], answer: "Check device manager and port connection" },
+            // Software Installation and Configuration
+            { question: "Before installing software, ensure:", options: ["BIOS updated", "Disk is formatted", "System meets minimum requirements", "System is restarted"], answer: "System meets minimum requirements" },
+            { question: "Installing a driver allows:", options: ["Monitor adjustment", "Hardware to communicate with OS", "Virus removal", "Keyboard layout reset"], answer: "Hardware to communicate with OS" },
+            { question: "Antivirus software is classified as:", options: ["Utility software", "System software", "Hardware", "BIOS tool"], answer: "Utility software" },
+            { question: "What is used to install Windows from USB?", options: ["ISO file and bootable USB", "Printer driver", "CPU installer", "SSD formatter"], answer: "ISO file and bootable USB" },
+            { question: "A setup.exe file is used for:", options: ["Updating BIOS", "Installing applications", "Testing internet speed", "Formatting RAM"], answer: "Installing applications" },
+            { question: "Disk partitions are managed by:", options: ["Task Manager", "Disk Management", "Device Manager", "BIOS"], answer: "Disk Management" },
+            { question: "Windows installation requires:", options: ["A CD drive", "At least 1GB RAM", "A formatted hard drive", "A web browser"], answer: "A formatted hard drive" },
+            { question: "Which file system is commonly used in Windows?", options: ["NTFS", "FAT16", "EXT3", "HFS+"], answer: "NTFS" },
+            { question: "Which tool helps in system recovery?", options: ["Control Panel", "System Restore", "Paint", "Notepad"], answer: "System Restore" },
+            { question: "When installing software, you must usually:", options: ["Upgrade BIOS", "Agree to license terms", "Format RAM", "Reset the router"], answer: "Agree to license terms" },
+            // System Performance and Upgrades
+            { question: "Increasing RAM helps with:", options: ["Faster printing", "Improved multitasking", "More disk space", "Sound quality"], answer: "Improved multitasking" },
+            { question: "GPU upgrade improves:", options: ["Audio", "Wi-Fi", "Graphics performance", "RAM speed"], answer: "Graphics performance" },
+            { question: "SSD over HDD provides:", options: ["Better graphics", "Faster data access", "More noise", "Higher power usage"], answer: "Faster data access" },
+            { question: "CPU upgrades must be:", options: ["Paired with a new mouse", "Compatible with motherboard socket", "Installed in USB port", "Downloaded online"], answer: "Compatible with motherboard socket" },
+            { question: "Performance benchmarking helps to:", options: ["Detect viruses", "Format drives", "Evaluate hardware speed", "Clean system"], answer: "Evaluate hardware speed" },
+            // Networking Hardware
+            { question: "A LAN card is used for:", options: ["Graphics display", "Internet connectivity", "Audio processing", "BIOS settings"], answer: "Internet connectivity" },
+            { question: "Wi-Fi adapters are connected via:", options: ["HDMI", "USB or PCIe", "VGA", "SATA"], answer: "USB or PCIe" },
+            { question: "A router:", options: ["Displays graphics", "Connects devices to internet", "Manages hard drives", "Runs the OS"], answer: "Connects devices to internet" },
+            { question: "Ethernet cables are used for:", options: ["Wireless connection", "Wired networking", "Sound transmission", "Power delivery"], answer: "Wired networking" },
+            { question: "MAC address is assigned to:", options: ["Monitor", "Keyboard", "Network Interface Card", "CPU"], answer: "Network Interface Card" },
+            // Security and Safety
+            { question: "Surge protectors are used to:", options: ["Increase voltage", "Enhance graphics", "Prevent electrical damage", "Backup data"], answer: "Prevent electrical damage" },
+            { question: "Antistatic wrist straps are worn to:", options: ["Warm the hands", "Prevent ESD damage to components", "Reduce noise", "Improve typing"], answer: "Prevent ESD damage to components" },
+            { question: "What does ESD stand for?", options: ["Electrical Shutdown Device", "Electrostatic Discharge", "Electric Safety Device", "Electronic Security Device"], answer: "Electrostatic Discharge" },
+            { question: "A UPS protects against:", options: ["Data loss during power outages", "Internet disconnection", "RAM corruption", "Software crashes"], answer: "Data loss during power outages" },
+            { question: "What safety step should be taken before assembling a PC?", options: ["Wear gloves", "Disconnect from power", "Install GPU first", "Format hard disk"], answer: "Disconnect from power" },
+            // Miscellaneous
+            { question: "HDMI is used for:", options: ["Audio only", "Video only", "Audio and video", "Network access"], answer: "Audio and video" },
+            { question: "Which port is used for printers?", options: ["VGA", "HDMI", "USB", "SATA"], answer: "USB" },
+            { question: "POST stands for:", options: ["Power-On Self Test", "Processor On Signal Test", "Port Output Signal Test", "Peripheral Operating System Test"], answer: "Power-On Self Test" },
+            { question: "CMOS battery powers:", options: ["RAM", "CPU", "BIOS settings", "GPU"], answer: "BIOS settings" },
+            { question: "Which of the following is not a storage device?", options: ["SSD", "HDD", "RAM", "CPU"], answer: "CPU" },
+            { question: "A KVM switch connects:", options: ["Multiple hard drives", "Keyboard, Video, and Mouse", "Sound systems", "USB ports"], answer: "Keyboard, Video, and Mouse" },
+            { question: "Optical drives use:", options: ["Lasers to read/write data", "Magnets to store data", "Electrons to power circuits", "Heat to erase data"], answer: "Lasers to read/write data" },
+            { question: "The main role of the chipset on a motherboard is:", options: ["Increase graphics", "Control communication between components", "Store data", "Provide power"], answer: "Control communication between components" },
+            { question: "VGA is used for:", options: ["Power supply", "Video display", "Audio input", "USB connection"], answer: "Video display" },
+            { question: "Bootable media is used to:", options: ["Start the operating system", "Format USB", "Access BIOS", "Test RAM"], answer: "Start the operating system" },
+            { question: "A heat sink is used for:", options: ["Power regulation", "Cooling", "Audio output", "Video rendering"], answer: "Cooling" },
+            { question: "DPI is related to:", options: ["Keyboard layout", "Printer resolution", "Sound volume", "CPU clock speed"], answer: "Printer resolution" },
+            { question: "Which of the following is an expansion card?", options: ["CPU", "PSU", "Sound Card", "RAM"], answer: "Sound Card" },
+            { question: "What should you do after installing new hardware?", options: ["Delete drivers", "Update firmware", "Install proper drivers", "Restart the printer"], answer: "Install proper drivers" },
+            { question: "BIOS setup can be entered by pressing:", options: ["F1/F2/Delete during boot", "Ctrl+Alt+Del", "Alt+F4", "ESC+Shift"], answer: "F1/F2/Delete during boot" }
+        ];
+
+        // Hardware components for the identification game.
+        // Using placeholder.co for images.
+        const gameComponents = [
+            { name: "CPU (Central Processing Unit)", image: "3.jpg" },
+            { name: "RAM (Random Access Memory)", image: "2.jpg" },
+            { name: "Motherboard", image: "1.png" },
+            { name: "GPU (Graphics Processing Unit)", image: "4.jpg" },
+            { name: "SSD (Solid State Drive)", image: "6.jpg" },
+            { name: "PSU (Power Supply Unit)", image: "5.jpg" },
+            { name: "HDD (Hard Disk Drive)", image: "29.jpg" },
+            { name: "Network Interface Card (NIC)", image: "28.png" },
+            { name: "CPU Cooler / Heatsink", image: "7.jpg" },
+            { name: "Case (Chassis)", image: "30.jpg" }
+        ];
+
+        // ========================
+        // MCQ Quiz Logic
+        // ========================
+        const quizContainer = document.getElementById('quiz-container');
+        const submitQuizBtn = document.getElementById('submit-quiz-btn');
+        const resetQuizBtn = document.getElementById('reset-quiz-btn');
+        const quizResults = document.getElementById('quiz-results');
+        const scoreDisplay = document.getElementById('score-display');
+        const reviewAnswers = document.getElementById('review-answers');
+        const quizLoadingSpinner = document.getElementById('quiz-loading-spinner');
+
+        function loadQuiz() {
+            quizContainer.innerHTML = ''; // Clear previous questions
+            mcqQuestions.forEach((q, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'card mb-6';
+                questionCard.innerHTML = `
+                    <p class="text-lg font-semibold mb-3">${index + 1}. ${q.question}</p>
+                    <div class="space-y-2">
+                        ${q.options.map((option, i) => `
+                            <label class="block quiz-option cursor-pointer hover:bg-gray-50 p-2 rounded-md">
+                                <input type="radio" name="question${index}" value="${option}" class="mr-2">
+                                ${option}
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${index}" class="feedback hidden"></div>
+                `;
+                quizContainer.appendChild(questionCard);
+            });
+        }
+
+        function submitQuiz() {
+            quizLoadingSpinner.classList.remove('hidden');
+            let score = 0;
+            reviewAnswers.innerHTML = ''; // Clear previous review
+
+            mcqQuestions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                const feedbackDiv = document.getElementById(`feedback-${index}`);
+                feedbackDiv.classList.remove('hidden', 'correct', 'incorrect');
+
+                const questionText = `<p class="font-semibold mt-4">${index + 1}. ${q.question}</p>`;
+                let reviewHtml = `${questionText}<p>Your answer: ${selectedOption ? selectedOption.value : 'No answer selected'}</p>`;
+                reviewHtml += `<p>Correct answer: <span class="text-green-600">${q.answer}</span></p>`;
+
+                if (selectedOption && selectedOption.value === q.answer) {
+                    score++;
+                    feedbackDiv.classList.add('correct');
+                    feedbackDiv.textContent = 'Correct!';
+                    reviewHtml += `<p class="text-green-600">You got this correct!</p><hr class="my-2 border-gray-200">`;
+                } else {
+                    feedbackDiv.classList.add('incorrect');
+                    feedbackDiv.textContent = `Incorrect. The correct answer was: ${q.answer}`;
+                    reviewHtml += `<p class="text-red-600">You got this incorrect.</p><hr class="my-2 border-gray-200">`;
+                }
+                reviewAnswers.innerHTML += reviewHtml;
+            });
+
+            scoreDisplay.textContent = `You scored ${score} out of ${mcqQuestions.length} (${((score / mcqQuestions.length) * 100).toFixed(2)}%)`;
+            quizResults.classList.remove('hidden');
+            quizLoadingSpinner.classList.add('hidden'); // Hide loading spinner
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); // Scroll to results
+        }
+
+        function resetQuiz() {
+            // Uncheck all radio buttons
+            document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+            // Hide all feedback messages
+            document.querySelectorAll('.feedback').forEach(feedback => feedback.classList.add('hidden'));
+            // Hide results
+            quizResults.classList.add('hidden');
+            reviewAnswers.innerHTML = '';
+            scoreDisplay.textContent = '';
+        }
+
+        submitQuizBtn.addEventListener('click', submitQuiz);
+        resetQuizBtn.addEventListener('click', resetQuiz);
+
+        // Initial load of the quiz
+        loadQuiz();
+
+        // ========================
+        // Hardware Identification Game Logic
+        // ========================
+        const gameImageContainer = document.getElementById('game-image-container');
+        const gameComponentImage = document.getElementById('game-component-image');
+        const gameImagePlaceholder = document.getElementById('game-image-placeholder');
+        const gameQuestion = document.getElementById('game-question');
+        const gameOptionsDiv = document.getElementById('game-options');
+        const gameFeedbackDiv = document.getElementById('game-feedback');
+        const nextGameBtn = document.getElementById('next-game-btn');
+        const startGameBtn = document.getElementById('start-game-btn');
+        const gameFinalResults = document.getElementById('game-final-results');
+        const gameScoreDisplay = document.getElementById('game-score-display');
+        const restartGameBtn = document.getElementById('restart-game-btn');
+        const gameLoadingSpinner = document.getElementById('game-loading-spinner');
+
+        let currentGameIndex = 0;
+        let gameScore = 0;
+        let shuffledGameComponents = [];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]]; // Swap elements
+            }
+            return array;
+        }
+
+        function generateGameOptions(correctAnswer) {
+            let options = new Set();
+            options.add(correctAnswer); // Add the correct answer
+            // Add random incorrect options until we have 4 unique options
+            while (options.size < 4) {
+                const randomComponent = gameComponents[Math.floor(Math.random() * gameComponents.length)];
+                options.add(randomComponent.name);
+            }
+            return shuffleArray(Array.from(options)); // Shuffle and convert to array
+        }
+
+        function loadGameQuestion() {
+            if (currentGameIndex >= shuffledGameComponents.length) {
+                endGame();
+                return;
+            }
+
+            gameLoadingSpinner.classList.remove('hidden'); // Show loading spinner
+            gameImagePlaceholder.classList.remove('hidden');
+            gameComponentImage.classList.add('hidden');
+
+            const currentComponent = shuffledGameComponents[currentGameIndex];
+            gameComponentImage.src = currentComponent.image;
+            gameComponentImage.alt = currentComponent.name;
+
+            // Hide placeholder once image loads
+            gameComponentImage.onload = () => {
+                gameImagePlaceholder.classList.add('hidden');
+                gameComponentImage.classList.remove('hidden');
+                gameLoadingSpinner.classList.add('hidden'); // Hide loading spinner
+            };
+            // Fallback for image loading error
+            gameComponentImage.onerror = () => {
+                gameImagePlaceholder.textContent = `Error loading image for ${currentComponent.name}.`;
+                gameImagePlaceholder.classList.remove('hidden');
+                gameComponentImage.classList.add('hidden');
+                gameLoadingSpinner.classList.add('hidden');
+            };
+
+
+            gameQuestion.textContent = "What is this component?";
+            gameOptionsDiv.innerHTML = '';
+            gameFeedbackDiv.classList.add('hidden');
+            nextGameBtn.classList.add('hidden');
+
+            const options = generateGameOptions(currentComponent.name);
+
+            options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'btn-secondary text-lg font-medium py-3 px-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 ease-in-out';
+                button.textContent = option;
+                button.onclick = () => checkGameAnswer(option, currentComponent.name);
+                gameOptionsDiv.appendChild(button);
+            });
+
+            // Enable options
+            document.querySelectorAll('#game-options button').forEach(button => button.disabled = false);
+        }
+
+        function checkGameAnswer(selectedAnswer, correctAnswer) {
+            // Disable all options after selection
+            document.querySelectorAll('#game-options button').forEach(button => button.disabled = true);
+
+            gameFeedbackDiv.classList.remove('hidden', 'correct', 'incorrect');
+            if (selectedAnswer === correctAnswer) {
+                gameScore++;
+                gameFeedbackDiv.classList.add('correct');
+                gameFeedbackDiv.textContent = 'Correct! 🎉';
+            } else {
+                gameFeedbackDiv.classList.add('incorrect');
+                gameFeedbackDiv.textContent = `Incorrect. It was ${correctAnswer}. 😕`;
+            }
+            nextGameBtn.classList.remove('hidden');
+        }
+
+        function nextGameQuestion() {
+            currentGameIndex++;
+            loadGameQuestion();
+        }
+
+        function startGame() {
+            startGameBtn.classList.add('hidden');
+            gameFinalResults.classList.add('hidden');
+            gameImageContainer.classList.remove('hidden');
+            gameQuestion.classList.remove('hidden');
+            gameOptionsDiv.classList.remove('hidden');
+
+            currentGameIndex = 0;
+            gameScore = 0;
+            shuffledGameComponents = shuffleArray([...gameComponents]); // Start with a fresh shuffled array
+            loadGameQuestion();
+        }
+
+        function endGame() {
+            gameImageContainer.classList.add('hidden');
+            gameQuestion.classList.add('hidden');
+            gameOptionsDiv.classList.add('hidden');
+            gameFeedbackDiv.classList.add('hidden');
+            nextGameBtn.classList.add('hidden');
+
+            gameScoreDisplay.textContent = `You identified ${gameScore} out of ${shuffledGameComponents.length} components correctly!`;
+            gameFinalResults.classList.remove('hidden');
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); // Scroll to results
+        }
+
+        startGameBtn.addEventListener('click', startGame);
+        nextGameBtn.addEventListener('click', nextGameQuestion);
+        restartGameBtn.addEventListener('click', startGame);
+
+        // Initial setup for the game display
+        // Hide game elements until 'Start Game' is clicked
+        gameImageContainer.classList.add('hidden');
+        gameQuestion.classList.add('hidden');
+        gameOptionsDiv.classList.add('hidden');
+
+        // Note: Firebase setup commented out as it's not requested for this specific functionality,
+        // but it's a good pattern for adding persistence later.
+        /*
+        // Firebase Configuration (replace with your actual config if deploying)
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        let app;
+        let db;
+        let auth;
+        let userId;
+
+        async function initializeFirebase() {
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Sign in anonymously or with custom token
+                if (typeof __initial_auth_token !== 'undefined') {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                userId = auth.currentUser?.uid || crypto.randomUUID();
+                console.log("Firebase initialized. User ID:", userId);
+
+            } catch (error) {
+                console.error("Error initializing Firebase:", error);
+                // Handle error (e.g., show a message to the user)
+            }
+        }
+
+        // Call Firebase initialization
+        // initializeFirebase();
+        */
+    </script>
+</body>
+</html>

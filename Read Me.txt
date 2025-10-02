@@ -1,0 +1,11 @@
+Lesson Overview
+
+Understanding computer hardware is crucial for any aspiring tech professional. This lesson covers key areas:
+
+ * Hardware Troubleshooting: Diagnosing and fixing common hardware issues.
+ * Software Installation & Configuration: Setting up operating systems and applications.
+ * System Performance & Upgrades: Enhancing your computer's speed and capabilities.
+ * Networking Hardware: Understanding how computers connect.
+ * Security & Safety: Protecting your hardware and yourself.
+
+Engage with the MCQ quiz to reinforce your knowledge, and then challenge yourself with the interactive game!
